@@ -30,3 +30,5 @@ if (AppDomain.CurrentDomain.GetAssemblies()
 }
 ```
 Changes of the minor and major version indicate breaking changes, so this guard prevents your extension from integrating with an incompatible version of QuickSearch. Also, if QuickSearch is not installed in the same Playnite installation, this guard ensures that your extension still loads properly.
+
+Also, you should only make calls to the QuickSearchSDK after your plugin's `OnApplicationStarted()` method was called, at which point the `QuickSearchSDK.dll` should have been loaded by Playnite, given that QuickSearch is installed.
