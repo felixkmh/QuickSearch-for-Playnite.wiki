@@ -10,12 +10,6 @@ It's important **_not to distribute_** a local copy of `QuickSearchSDK.dll` with
 
 A copy of `QuickSearchSDK.Attributes.dll` **_must always_** be distributed with your extension. This assembly does not contain any logic and will not be subject to breaking changes.
 
-## Deriving classes that implement QuickSearch.SearchItems.* interfaces
-
-If you want to create your own classes that implement `ISearchItemSource<TKey>`, `ISearchSubItemSource<TKey>`, `ISearchItem<TKey>`, `ISearchKey<TKey>`, `ISearchAction<TKey>`, or `ISubItemsAction<TKey>`, these classes should be declared in a seperate assembly, i.e. .dll file which can then be referenced by your main project and distributed with your extension.
-
-If you need to access methods, fields or properties of your plugin, you can pass `delegates`, `Action<>`s or `Func<>`s to those derived classes that can then be called when necessary. This avoids a ring dependency by referencing your plugin in that seperate assembly.
-
 ## Using QuickSearchSDK
 
 The static class `QuickSearch.QuickSearchSDK` provides mehods to add commands, game actions, settings or your own classes implementing `ISearchItemSource`s or `ISearchItems`s to QuickSearch.
@@ -32,3 +26,9 @@ if (AppDomain.CurrentDomain.GetAssemblies()
 Changes of the minor and major version indicate breaking changes, so this guard prevents your extension from integrating with an incompatible version of QuickSearch. Also, if QuickSearch is not installed in the same Playnite installation, this guard ensures that your extension still loads properly.
 
 Also, you should only make calls to the QuickSearchSDK after your plugin's `OnApplicationStarted()` method was called, at which point the `QuickSearchSDK.dll` should have been loaded by Playnite, given that QuickSearch is installed.
+
+## Deriving classes that implement QuickSearch.SearchItems.* interfaces
+
+If you want to create your own classes that implement `ISearchItemSource<TKey>`, `ISearchSubItemSource<TKey>`, `ISearchItem<TKey>`, `ISearchKey<TKey>`, `ISearchAction<TKey>`, or `ISubItemsAction<TKey>`, these classes should be declared in a seperate assembly, i.e. .dll file which can then be referenced by your main project and distributed with your extension.
+
+If you need to access methods, fields or properties of your plugin, you can pass `delegates`, `Action<>`s or `Func<>`s to those derived classes that can then be called when necessary. This avoids a ring dependency by referencing your plugin in that seperate assembly.
