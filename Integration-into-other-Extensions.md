@@ -30,5 +30,6 @@ Also, you should only make calls to the QuickSearchSDK after your plugin's `OnAp
 ## Deriving classes that implement QuickSearch.SearchItems.* interfaces
 
 If you want to create your own classes that implement `ISearchItemSource<TKey>`, `ISearchSubItemSource<TKey>`, `ISearchItem<TKey>`, `ISearchKey<TKey>`, `ISearchAction<TKey>`, or `ISubItemsAction<TKey>`, these classes should be declared in a seperate assembly, i.e. .dll file which can then be referenced by your main project and distributed with your extension.
+This is also a measure to avoid problems with different versions of the QuickSearchSDK used by different extensions or if QuickSearch is not installed at all.
 
 If you need to access methods, fields or properties of your plugin, you can pass `delegates`, `Action<>`s or `Func<>`s to those derived classes that can then be called when necessary. This avoids a ring dependency by referencing your plugin in that seperate assembly.
