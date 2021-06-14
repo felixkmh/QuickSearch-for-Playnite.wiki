@@ -14,7 +14,7 @@ A copy of `QuickSearchSDK.Attributes.dll` **_must always_** be distributed with 
 
 The static class `QuickSearch.QuickSearchSDK` provides mehods to add commands, game actions, settings or your own classes implementing `ISearchItemSource`s or `ISearchItems`s to QuickSearch.
 
-To avoid your extension crashing if QuickSearch is not installed, every instantiation of a class from the `QuickSearchSDK.dll` or of classes that derives a class/interface from the `QuickSearchSDK.dll`, and every call to a method of QuickSearchSDK must be put inside a guarding if-clause, depending on the version of the `QuickSearchSDK.dll` you are using. Example if you use QuickSearchSDK version 1.3.*:
+To avoid your extension crashing if QuickSearch is not installed, every instantiation/declaration of a class/variable from the `QuickSearchSDK.dll` or of classes that derives a class/interface from the `QuickSearchSDK.dll`, and every call to a method of QuickSearchSDK must be put inside a guarding if-clause, depending on the version of the `QuickSearchSDK.dll` you are using. Example if you use QuickSearchSDK version 1.3.*:
 ``` csharp
 if (AppDomain.CurrentDomain.GetAssemblies()
              .Select(asm => asm.GetName())
