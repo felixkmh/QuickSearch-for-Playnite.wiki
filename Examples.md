@@ -1,13 +1,10 @@
 # Simple commands
 
 ```csharp
-public class MyPlugin : Plugin {
+public class MyPlugin : GenericPlugin {
 ...
-public override void OnApplicationStarted() {
-    if (AppDomain.CurrentDomain.GetAssemblies()
-                 .Select(asm => asm.GetName())
-                 .Any(asm => asm.Name == "QuickSearchSDK" && asm.Version.Major == 1 && asm.Version.Minor == 3))
-    {
+public override void OnApplicationStarted() 
+{
         // Add a simple command that opens the plugin settings:
         var settingsItem = QuickSearch.QuickSearchSDK.AddCommand("MyPlugin Settings", () => OpenSettingsView(), "Open MyPlugin Settings.", "Execute");
         settingsItem.IconChar = QuickSearch.IconChars.Settings;
@@ -24,7 +21,7 @@ public override void OnApplicationStarted() {
 
         // Add a action that can be selected when a game is selected in the search window.
         QuickSearch.QuickSearchSDK.AddGameAction("MyAction", (Game game) => DoSomethingWithAGame(game));
-    }
+
 }
 ...
 }
