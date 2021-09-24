@@ -44,7 +44,7 @@ public class MyPluginSettings : ISettings
     [QuickSearch.Attributes.SelectionOption("My Selection Option", new object[] { "First Value", "Second Value" }, Description = "Option with given set of possible values")]
     public string MyStringSelection { get; set; }
 
-    [QuickSearch.Attributes.NumberOption("My float Option", Description = "Number Option with min value but no upper limit", Min = 0, Tick = 0.5)]
+    [QuickSearch.Attributes.NumberOption("LOCMyFloatOptionLabel", Description = "LOCMyFloatOptionDescription", Min = 0, Tick = 0.5)]
     public float MyFloatOption { get; set; }
 
     [QuickSearch.Attributes.NumberOption("My int Option", Description = "Number Option with min/max values", Min = 0, Tick = 1, Max = 10)]
