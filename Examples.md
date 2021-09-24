@@ -53,5 +53,4 @@ public class MyPluginSettings : ISettings
         public int MyIntOption { get; set; }
         ...
     }
-}
 ```
