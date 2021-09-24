@@ -13,7 +13,8 @@ If you want to create your own search items, sources and actions, simply impleme
 
 ## Settings
 
-QuickSearch will automatically add entries to open the settings view for each enabled extension. If you also want some of the options to be visible/editable through QuickSearch, you need to reference `QuickSearchSDK.Attributes` and add the right attribute to each option property.
+QuickSearch will automatically add entries to open the settings view for each enabled extension. If you also want some of the options to be visible/editable through QuickSearch, you need to reference `QuickSearchSDK.Attributes` and add the right attribute to each option property. All attributes must have a `Name` which will be the display name of the option.
+
 |Attribute|Displayable Types|Editable Types|Optional Properties|
 |-----|-----|-----|-----|
 |`GenericOptionAttribute`|`object`,`bool`, `enums`|`bool`, `enums`|`string Description`|
