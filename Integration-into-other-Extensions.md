@@ -20,3 +20,4 @@ QuickSearch will automatically add entries to open the settings view for each en
 |`SelectionOptionAttribute`|`object`|`object`|`string Description`,`object[] Options`|
 |`NumberOptionAttribute`|`float`, `double`, `int`|`float`, `double`, `int`|`string Description`, `double Min`, `double Max`, `double Tick`|
 
+See https://github.com/felixkmh/QuickSearch-for-Playnite/wiki/Examples#settings for examples.
