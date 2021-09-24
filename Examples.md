@@ -6,6 +6,7 @@ public class MyPlugin : GenericPlugin {
 public override void OnApplicationStarted() 
 {
         // Add a simple command that opens the plugin settings:
+        // (Just as an example, QuickSearch will add this kind of settings command for each extension automatically)
         var settingsItem = QuickSearch.QuickSearchSDK.AddCommand("MyPlugin Settings", () => OpenSettingsView(), "Open MyPlugin Settings.", "Execute");
         settingsItem.IconChar = QuickSearch.IconChars.Settings;
 
