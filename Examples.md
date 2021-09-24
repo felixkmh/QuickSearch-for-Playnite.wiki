@@ -34,23 +34,23 @@ public override void OnApplicationStarted() {
 
 ```csharp
 public class MyPluginSettings : ISettings
-    {
-        ...
-        [QuickSearch.Attributes.GenericOption("My Bool Option", Description = "Most amazing bool option doing amazing things")]
-        public bool AmazingBool { get; set; } = false;
+{
+    ...
+    [QuickSearch.Attributes.GenericOption("My Bool Option", Description = "Most amazing bool option doing amazing things")]
+    public bool AmazingBool { get; set; } = false;
 
-        [QuickSearch.Attributes.GenericOption("My Enum Option", Description = "Super Enum Option doing super stuff")]
-        public MyEnum SuperEnumOption { get => superEnumOption; set {superEnumOption = value; ReactToChange();} }
-        private MyEnum superEnumOption = MyEnum.Default;
+    [QuickSearch.Attributes.GenericOption("My Enum Option", Description = "Super Enum Option doing super stuff")]
+    public MyEnum SuperEnumOption { get => superEnumOption; set {superEnumOption = value; ReactToChange();} }
+    private MyEnum superEnumOption = MyEnum.Default;
 
-        [QuickSearch.Attributes.SelectionOption("My Selection Option", new object[] { "First Value", "Second Value" }, Description = "Option with given set of possible values")]
-        public string MyStringSelection { get; set; }
+    [QuickSearch.Attributes.SelectionOption("My Selection Option", new object[] { "First Value", "Second Value" }, Description = "Option with given set of possible values")]
+    public string MyStringSelection { get; set; }
 
-        [QuickSearch.Attributes.NumberOption("My float Option", Description = "Number Option with min value but no upper limit", Min = 0, Tick = 0.5)]
-        public float MyFloatOption { get; set; }
+    [QuickSearch.Attributes.NumberOption("My float Option", Description = "Number Option with min value but no upper limit", Min = 0, Tick = 0.5)]
+    public float MyFloatOption { get; set; }
 
-        [QuickSearch.Attributes.NumberOption("My int Option", Description = "Number Option with min/max values", Min = 0, Tick = 1, Max = 10)]
-        public int MyIntOption { get; set; }
-        ...
-    }
+    [QuickSearch.Attributes.NumberOption("My int Option", Description = "Number Option with min/max values", Min = 0, Tick = 1, Max = 10)]
+    public int MyIntOption { get; set; }
+    ...
+}
 ```
