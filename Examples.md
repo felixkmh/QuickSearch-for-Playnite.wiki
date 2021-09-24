@@ -33,22 +33,6 @@ public override void OnApplicationStarted() {
 # Settings
 
 ```csharp
-public class MyPlugin : Plugin {
-private MyPluginSettings settings; 
-...
-public override void OnApplicationStarted() {
-    if (AppDomain.CurrentDomain.GetAssemblies()
-                 .Select(asm => asm.GetName())
-                 .Any(asm => asm.Name == "QuickSearchSDK" && asm.Version.Major == 1 && asm.Version.Minor == 3))
-    {
-        QuickSearch.QuickSearchSDK.AddPluginSettings("MyPlugin", settings, OpenSettingsView);
-    }
-}
-...
-}
-```
-
-```csharp
 public class MyPluginSettings : ISettings
     {
         ...
